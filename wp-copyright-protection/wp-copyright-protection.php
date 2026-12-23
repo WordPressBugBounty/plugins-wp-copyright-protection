@@ -2,9 +2,9 @@
 /*
 Plugin Name: WP-Copyright-Protection
 Plugin URI: https://wordpress.com/plugins/wp-copyright-protection
-Description: A simple way to add copyright protection to your website. Disables text copy, image copy, breaks out of iframe and protects your site from screenshots.
+Description: Discourages copying by limiting text selection, image dragging and right-clicks. Includes a keyboard-triggered overlay and page exclusions.
 Author: dave.ligthart
-Version: 1.9
+Version: 1.9.3
 Author URI: https://lightheart.tech
 */
 
@@ -14,7 +14,7 @@ Author URI: https://lightheart.tech
  * @author dligthart
  * @package wpcp
  * @subpackage core
- * @version 1.9
+ * @version 1.9.3
  */
 
 /** Back-End **/
@@ -22,6 +22,7 @@ Author URI: https://lightheart.tech
 if (is_admin()) { // admin actions
     add_action('admin_menu', 'wpcp_create_menu');
     add_action('admin_init', 'wpcp_register_options');
+    add_action('admin_enqueue_scripts', 'wpcp_enqueue_settings_style');
 }
 add_action('wp_head', 'wp_copyright_protection');
 
@@ -41,6 +42,19 @@ function wpcp_create_menu()
         'wpcp_options',
         'wpcp_render_settings_page'
     );
+}
+
+
+function wpcp_enqueue_settings_style($hook_suffix)
+{
+    if ('settings_page_wpcp_options' === $hook_suffix) {
+        wp_enqueue_style(
+            'wpcp-settings',
+            plugins_url('assets/css/style.css', __FILE__),
+            array(),
+            (string) filemtime(dirname(__FILE__) . '/assets/css/style.css')
+        );
+    }
 }
 
 
@@ -65,7 +79,6 @@ function wpcp_register_options()
  */
 function wpcp_render_settings_page()
 {
-    wp_enqueue_style('custom-css', plugins_url('/assets/css/style.css', __FILE__));
     require('settings.php');
 }
 
@@ -79,16 +92,11 @@ function wpcp_render_settings_page()
 function wpcp_is_excluded()
 {
 
-    $excludedPages = explode(',', get_option('wpcp_exclude_pages'));
-
-    if (is_array($excludedPages)) {
-
-        foreach ($excludedPages as $pageId) {
-
-            if (null != $pageId && is_page($pageId)) {
-
-                return true;
-            }
+    $excludedPages = explode(',', (string) get_option('wpcp_exclude_pages', ''));
+    foreach ($excludedPages as $pageId) {
+        $pageId = trim($pageId);
+        if ($pageId !== '' && is_page($pageId)) {
+            return true;
         }
     }
 
@@ -145,16 +153,9 @@ function wp_copyright_protection()
         </script>
         <script type="text/javascript">
             /*<![CDATA[*/
-            document.onselectstart = function () {
-                event = event || window.event;
-                var custom_input = event.target || event.srcElement;
-
-                if (custom_input.type !== "text" && custom_input.type !== "textarea" && custom_input.type !== "password") {
-                    return false;
-                } else {
-                    return true;
-                }
-
+            document.onselectstart = function (event) {
+                var target = event.target || event.srcElement;
+                return /^(INPUT|TEXTAREA|SELECT)$/i.test(target.nodeName) || target.isContentEditable === true;
             };
             if (window.sidebar) {
                 document.onmousedown = function (e) {
@@ -240,6 +241,8 @@ function wp_copyright_protection()
             textarea,
             select {
                 -webkit-user-select: auto;
+                -moz-user-select: auto;
+                user-select: auto;
             }
         </style>
         <!-- End Copyright protection script -->
