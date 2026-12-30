@@ -4,7 +4,10 @@ Plugin Name: WP-Copyright-Protection
 Plugin URI: https://wordpress.com/plugins/wp-copyright-protection
 Description: Discourages copying by limiting text selection, image dragging and right-clicks. Includes a keyboard-triggered overlay and page exclusions.
 Author: dave.ligthart
-Version: 1.9.3
+Version: 1.9.4
+Requires at least: 4.7
+License: GPLv2 or later
+Text Domain: wp-copyright-protection
 Author URI: https://lightheart.tech
 */
 
@@ -14,12 +17,15 @@ Author URI: https://lightheart.tech
  * @author dligthart
  * @package wpcp
  * @subpackage core
- * @version 1.9.3
+ * @version 1.9.4
  */
+
+defined( 'ABSPATH' ) || exit;
 
 /** Back-End **/
 
 if (is_admin()) { // admin actions
+    require_once dirname(__FILE__) . '/includes/review-invite.php';
     add_action('admin_menu', 'wpcp_create_menu');
     add_action('admin_init', 'wpcp_register_options');
     add_action('admin_enqueue_scripts', 'wpcp_enqueue_settings_style');
@@ -66,8 +72,13 @@ function wpcp_enqueue_settings_style($hook_suffix)
  */
 function wpcp_register_options()
 {
-    register_setting('wpcp-group', 'wpcp_exclude_pages');
-    register_setting('wpcp-group', 'wpcp_disable_for_regusers');
+    register_setting('wpcp-group', 'wpcp_exclude_pages', array('sanitize_callback' => 'sanitize_text_field'));
+    register_setting('wpcp-group', 'wpcp_disable_for_regusers', array('sanitize_callback' => 'wpcp_sanitize_checkbox'));
+}
+
+function wpcp_sanitize_checkbox($value)
+{
+    return '1' === $value ? '1' : '';
 }
 
 

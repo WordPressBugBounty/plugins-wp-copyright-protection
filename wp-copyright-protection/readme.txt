@@ -2,96 +2,36 @@
 Contributors: dave.ligthart
 Donate link: https://daveligthart.com
 Tags: copyright,protection,content protection,image protection,disable right click
-Requires at least: 2.3
+Requires at least: 4.7
 Tested up to: 7.2
-Stable tag: 1.9.3
+Stable tag: 1.9.4
 License: GPLv2 or later
 
-Discourage casual copying of text and images. Limit right-clicks, text selection and image dragging on your site.
+Discourage casual copying on public pages. Choose which pages to exclude and whether the controls apply to signed-in visitors.
 
 == Description ==
 
-The plugin limits right-clicks, text selection and dragging on public pages. It also attempts to break out of frames and shows an overlay while you hold Ctrl or Command.
+WP-Copyright-Protection limits right-clicks, text selection and image dragging on public pages. Visitors can still select and edit text in form fields.
 
-These browser controls can discourage casual copying. Visitors can still take screenshots or access the underlying content.
+It also tries to prevent other sites from displaying your pages in frames. Holding Ctrl or Command displays an overlay.
 
-Under Settings > WP-Copyright-Protection, you can exclude specific pages by entering their IDs separated by commas. You can also disable protection for logged-in users.
-
-The settings page includes a Lightheart Tech advertorial below Save Changes. Its logo is bundled with the plugin. The advertorial appears only in the admin area.
+**Visitors can still take screenshots and access the underlying content.** These controls may affect people who rely on text selection or keyboard shortcuts.
 
 == Installation ==
 
-Install, activate and you're done.
-
-You're all set!
-
-Thanks for downloading this great plugin!
+1. Install and activate WP-Copyright-Protection. The controls take effect immediately.
+2. Open **Settings > WP-Copyright-Protection**. To leave specific pages unrestricted, enter their IDs separated by commas, such as `12, 34, 56`.
+3. To exempt signed-in visitors, select **Disable for registered users**. Click **Save Changes**.
+4. Visit your site in a private window to check the result, including forms and excluded pages.
 
 == Changelog ==
 
-= 1.9.3 =
+= 1.9.4 =
+* Improved settings validation and corrected the minimum WordPress version to 4.7.
+* Added a dismissible WordPress.org review link on the plugin’s own admin page.
 
-* Replaced the promotional footer with a responsive Lightheart Tech advertorial below Save Changes.
-* Scoped the settings styles to this plugin's admin page and bundled the logo locally.
+= 1.9.3 =
+* Moved the Lightheart Tech advertorial below the settings form.
 
 = 1.9.2 =
-
-* Tested with WordPress 7.2.
-* Fixed page exclusions when the list contains spaces after commas.
-* Restored text selection in form fields while keeping page text protected.
-* Preserved quotation marks when displaying saved page exclusions.
-* Aligned the plugin version with the stable tag.
-
-= 1.9.1 =
-
-* Updated the readme.
-
-= Version 1.0 =
-
-First version.
-
-= Version 1.1 =
-
-Disable save image in iOS.
-Disable imagetoolbar in IE6.
-
-= Version 1.2 =
-
-Unprotect pages.
-Disable copyright protection for logged in users.
-Added settings page.
-
-= Version 1.3 =
-
-Prevent image save iOS.
-
-= Version 1.4 =
-
-Fixed Firefox dropdown issue.
-
-= Version 1.5 =
-
-Compatibility fixes
-
-= Version 1.6 =
-
-Tested: WordPress version: 5.2.2, compatible
-Fixed filling of the form fields in iOS
-
-= Version 1.7 =
-
-Minor changes.
-
-= Version 1.8 =
-
-Tested: WordPress version: 6.7.2
-Minor changes.
-
-= Version 1.8.1 =
-
-Added License field
-Reduced number of tags
-
-= Version 1.9 = 
-
-Added overlay feature to protect from screenshots
+* Restored text selection in form fields and fixed page exclusions with spaces after commas.
